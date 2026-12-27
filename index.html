@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="nearbyx000: робототехника, компьютерное зрение и ML. Проекты, демо и исходный код.">
+  <meta name="theme-color" content="#15263a">
+  <title>nearbyx000 — проекты</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="assets/portfolio.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">К проектам</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="nearbyx000, начало страницы"><img src="assets/mark.svg" width="28" height="28" alt="">nearbyx000</a>
+    <nav aria-label="Разделы">
+      <a href="#work">Проекты</a>
+      <a href="#index">Каталог</a>
+      <a class="github" href="https://github.com/nearbyx000">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover" aria-labelledby="hero-title">
+      <div class="cover-copy">
+        <h1 id="hero-title">Роботы<br>и сигналы</h1>
+        <p>Робототехника в симуляции, компьютерное зрение и ML на рамановских спектрах.</p>
+        <a class="primary" href="#work">Смотреть проекты <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="cover-image">
+        <picture><source media="(max-width: 700px)" srcset="assets/go1-mobile.webp" width="760" height="581"><img src="assets/go1-stage.webp" width="1280" height="781" fetchpriority="high" alt="Четырёхногая модель Unitree Go1 на размеченной площадке MuJoCo"></picture>
+        <figcaption><a href="#go1">Проверка команд Go1</a><a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go1">Модель MuJoCo Menagerie</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="lab wrap" id="go1" aria-labelledby="go1-title">
+      <div class="lab-copy"><h2 id="go1-title" class="section-title">Команда под проверкой</h2><p>Блок безопасности отбрасывает позы, в которых части робота могут столкнуться.</p></div>
+      <figure class="specimen">
+        <fieldset class="sim">
+          <legend>Как Go1 принимает команду</legend>
+          <div class="sim-controls">
+            <label><input type="radio" name="command" value="safe" checked><span>Допустимая</span></label>
+            <label><input type="radio" name="command" value="blocked"><span>Опасная</span></label>
+          </div>
+          <svg class="robot" viewBox="0 0 640 366" aria-hidden="true">
+            <defs>
+              <pattern id="draft-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c2cbb4" stroke-opacity=".15"/></pattern>
+              <pattern id="metal-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V6" stroke="#193b34" stroke-opacity=".35" stroke-width="2"/></pattern>
+            </defs>
+            <rect x="16" y="16" width="608" height="324" fill="url(#draft-grid)"/>
+            <path d="M16 40V16H40M600 16H624V40M624 316V340H600M40 340H16V316" fill="none" stroke="#9ca88b"/>
+            <g fill="none" stroke="#a4af94" opacity=".55"><path d="M77 298H565M320 49V307" stroke-dasharray="3 7"/><path d="M114 291v14m48-9v5m48-9v14m48-9v5m48-9v14m48-9v5m48-9v14m48-9v5m48-9v14"/></g>
+            <path d="M157 286H523L558 298H127Z" fill="#132c27"/>
+            <g fill="none" stroke="#7c947d" stroke-width="13" stroke-linecap="square" stroke-linejoin="round"><path d="M235 163L271 222L244 273H275M410 157L451 209L474 273H506"/></g>
+            <path d="M155 130L208 87H392L441 103L483 103L512 127V163L484 185H194L155 160Z" fill="#aebe9d" stroke="#172f2a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M155 130L208 87H392L441 103L410 128H183Z" fill="#e2e4c4"/>
+            <path d="M155 130L183 143H412L448 117L483 113L511 128V163L484 185H194L155 160Z" fill="#aebe9d"/>
+            <path d="M158 151L194 170H481L511 151V163L484 185H194L155 160Z" fill="url(#metal-hatch)"/>
+            <path d="M224 110H372M200 148H383M443 123V163M473 127H493" fill="none" stroke="#335247" stroke-width="3"/>
+            <path d="M188 134H410L444 109" fill="none" stroke="#f3f1e7" stroke-opacity=".65" stroke-width="2"/>
+            <g class="rear-leg" fill="none" stroke="#e2e4c4" stroke-width="13" stroke-linecap="square" stroke-linejoin="round"><path d="M223 166L185 218L153 287H185"/></g>
+            <g class="front-leg"><path d="M400 167L374 220L412 284H443" fill="none" stroke="#e2e4c4" stroke-width="13" stroke-linecap="square" stroke-linejoin="round"/><circle cx="374" cy="220" r="8" fill="#304e44" stroke="#e2e4c4" stroke-width="3"/></g>
+            <g fill="#f0895c" stroke="#172f2a" stroke-width="4"><circle cx="223" cy="166" r="16"/><circle cx="400" cy="167" r="16"/></g>
+            <g class="collision" fill="none" stroke="#a64629">
+              <path d="M400 167L445 214L474 265H503" stroke-width="7" stroke-dasharray="6 7" stroke-linecap="round"/>
+              <circle cx="472" cy="259" r="21" stroke-width="2"/><path d="M462 249l20 20m0-20l-20 20M495 259h63v-27" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="signal-path" aria-hidden="true"><code>/lowcmd_bare</code><span>Проверка позы</span><code>/lowcmd</code><i></i></div>
+          <p class="sim-result safe"><strong>Команда проходит.</strong> Блок пропускает целевую позу.</p>
+          <p class="sim-result blocked"><strong>Команда отклонена.</strong> Робот остаётся в последней безопасной позе.</p>
+          <div class="visually-hidden" id="command-status" role="status"></div>
+        </fieldset>
+        <figcaption><a href="https://github.com/nearbyx000/robohound-hack">Go1 Safety Block ↗</a><span>Схема поведения, не симулятор MuJoCo</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 class="section-title" id="work-title">Из кадра в журнал</h2>
+        <article class="lead-case" aria-labelledby="sight-title">
+          <div class="case-copy">
+            <h3 id="sight-title">SafeSight <span>/ LinQ</span></h3>
+            <p>Видеопульт для опасных зон. Когда правило срабатывает, оператор может открыть сохранённый кадр и проверить событие.</p>
+            <p class="stack">Python · ONNX · RabbitMQ · SQLite</p>
+            <div class="case-links"><a href="https://github.com/nearbyx000/Mosprom-LinQ#проверить-за-минуту--без-камеры-и-tpu">Демо без камеры <span aria-hidden="true">↗</span></a><a href="https://github.com/nearbyx000/Mosprom-LinQ/blob/main/docs/ARCHITECTURE.md">Архитектура <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <figure class="sight-plate">
+            <fieldset class="evidence">
+              <legend class="visually-hidden">Иллюстрация события SafeSight</legend>
+              <div class="sim-controls">
+                <label><input type="radio" name="evidence" value="frame" checked><span>Видеокадр</span></label>
+                <label><input type="radio" name="evidence" value="journal"><span>Журнал</span></label>
+              </div>
+              <div class="evidence-pane">
+                <a class="evidence-frame" href="assets/stream.webp"><img src="assets/stream.webp" width="1265" height="712" loading="lazy" alt="Stream CV: синтетическая фигура в кадре и граница опасной зоны"></a>
+                <a class="evidence-record" href="assets/backlog.webp"><img src="assets/backlog.webp" width="1265" height="712" loading="lazy" alt="Backlog: журнал нарушений с сохранённым кадром и полем проверки оператора"></a>
+              </div>
+            </fieldset>
+            <figcaption>Скриншоты деморежима, без камеры и TPU. <a href="https://github.com/nearbyx000/Mosprom-LinQ/tree/799f5455ee755d7baaeb119b03b92ab30131bf1e/docs/defense/assets">Источник</a></figcaption>
+          </figure>
+        </article>
+        <article class="short-case" aria-labelledby="atomic-title">
+          <figure class="spectrum"><a href="assets/important_peaks.webp"><img src="assets/important_peaks.webp" width="1784" height="731" loading="lazy" alt="График важности спектральных областей в диапазоне от 800 до 1800 обратных сантиметров"></a><figcaption><a href="https://github.com/nearbyx000/Atomic-hack-2026/blob/f0d6fa0365de5f7fbcfc38261d44b22ffd36e088/outputs/important_peaks.png">График из репозитория</a></figcaption></figure>
+          <div><h3 id="atomic-title">Atomic Hack 2026</h3><p>Задача хакатона МИФИ: машинное обучение на рамановских спектрах.</p><a href="https://github.com/nearbyx000/Atomic-hack-2026">Репозиторий <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mission wrap" aria-labelledby="mission-title">
+      <div><h2 class="section-title" id="mission-title">Облёт трубопровода</h2><p>Дрон проходит маршрут над трубами в Gazebo. На веб-пульте видны ход миссии и отмеченные точки.</p><a href="https://github.com/nearbyx000/Nto-pipes">NTO Pipeline Inspection <span aria-hidden="true">↗</span></a></div>
+      <figure><img src="assets/inspection-print.svg" width="960" height="384" loading="lazy" alt="Маршрут дрона зигзагом пересекает трубу с точками осмотра"><figcaption>Схема маршрута, не запись полёта.</figcaption></figure>
+    </section>
+
+    <section class="catalog wrap" id="index" aria-labelledby="index-title">
+      <div class="catalog-head"><h2 class="section-title" id="index-title">Код и архив</h2><p>Все 10 публичных проектов.</p></div>
+      <div class="filters" role="group" aria-label="Фильтр по статусу" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="public" aria-pressed="false">Без архива</button><button type="button" data-filter="archived" aria-pressed="false">Архив</button>
+      </div>
+      <p class="visually-hidden" role="status" id="filter-status"></p>
+      <ul class="project-list">
+        <li data-status="public"><a href="https://github.com/nearbyx000/Mosprom-LinQ">SafeSight / LinQ</a><span>Видео, опасные зоны и журнал событий.</span></li>
+        <li data-status="public"><a href="https://github.com/nearbyx000/Atomic-hack-2026">Atomic Hack 2026</a><span>ML на рамановских спектрах.</span></li>
+        <li data-status="public"><a href="https://github.com/nearbyx000/Tonya-Starkov-Assisstant">Tonya</a><span>Голосовой ассистент: Raspberry Pi, Whisper, LM Studio.</span></li>
+        <li data-status="public"><a href="https://github.com/nearbyx000/Teacher-helper-utils">Teacher Helper Utils</a><span>Утилиты RU-VNC для преподавателя и ученических компьютеров.</span></li>
+        <li data-status="public"><a href="https://github.com/nearbyx000/IT-exam-2026">IT Exam 2026</a><span>Задачи по информатике и решения на Python.</span></li>
+        <li data-status="archived"><a href="https://github.com/nearbyx000/robohound-hack">Go1 Safety Block</a><span>Проверка команд на столкновения в MuJoCo.</span><small>Архив</small></li>
+        <li data-status="archived"><a href="https://github.com/nearbyx000/Nto-pipes">NTO Pipeline Inspection</a><span>Дрон облетает трубы в Gazebo, найденные точки видны на веб-пульте.</span><small>Архив</small></li>
+        <li data-status="archived"><a href="https://github.com/nearbyx000/from-code-to-flight">From Code to Flight</a><span>Скрипты и маршрут для FCTF 2025.</span><small>Архив</small></li>
+        <li data-status="archived"><a href="https://github.com/nearbyx000/BASHack">BASHack</a><span>API для AgrotechSim, видео с OpenCV и YOLO.</span><small>Архив</small></li>
+        <li data-status="archived"><a href="https://github.com/nearbyx000/A2025-Ecosearch">A2025 Ecosearch</a><span>Python API DroneCam EDU: полёт, телеметрия и камера.</span><small>Архив</small></li>
+      </ul>
+    </section>
+  </main>
+  <dialog class="image-viewer" aria-labelledby="viewer-title">
+    <header><h2 id="viewer-title">Материалы проекта</h2><form method="dialog"><button autofocus>Закрыть</button></form></header>
+    <img alt="">
+  </dialog>
+  <footer class="foot"><div class="wrap"><a class="brand" href="https://github.com/nearbyx000"><img src="assets/mark.svg" width="28" height="28" alt="">nearbyx000 <span aria-hidden="true">↗</span></a><div class="asset-licenses"><a href="assets/go1-BSD-3-Clause.txt">Лицензия модели Go1</a><a href="assets/safesight-GPL-3.0.txt">Лицензия SafeSight</a></div><a href="#top">К началу ↑</a></div></footer>
+</body>
+</html>
